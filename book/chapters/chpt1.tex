@@ -1,0 +1,145 @@
+\chapter{Computers and Programming}
+    Modern computers have been around since 1946, when the ENIAC was built. Since then, computers have become more and more powerful and ubiquitous, and have become an integral part of our daily lives. Yet, beneath both the room-sized computers of the past and the phones in your hands, there is many commonalities. We will explore the fundamentals of computers and how we use them to perform tasks (i.e. programming) in this section.
+
+    \section{von Neumann Architecture}
+    The modern von Neumann architecture consists of five main components: input, output, memory, control unit and the arithmetic logic unit (ALU).
+
+    \begin{figure}[htbp]
+        \centering
+        \includestandalone{figures/vonneumann}
+        \caption{von Neumann architecture.}
+    \end{figure}
+
+    \textbf{1. The controller} contains the program counter (PC), instruction register (IR) and instruction decoder (ID). PC points to the memory address of the next instruction to be executed; IR holds the instruction currently being executed; ID translates the instructions into a set of control signals that are sent to the computer's hardware to perfrm the operation. Sequential control ties the instructions with its periodic current control signals to ensure instructions are executed in the correct chronology.
+
+    \textbf{2. The input} is responsible for taking in data from the user via the keyboard, mouse, or other devices and converts it into a digital format the computer can use.
+
+    \textbf{3. The memory} is split into two components: the program memory and the data memory. The program memory stores instructions and relevant data. Data memory, however, stores other data. Memory is split into many units identifiable by a code called its `address'. The controller uses the address to access the memory unit and retrieve the data stored in it.
+
+    \textbf{4. The arithmetic logic unit (ALU)} is responsible for performing arithmetic and logical operations. Notably, it only executes iterations of simple operations rather than complete complex operations. However, its speed and efficiency allows many complex operations to be finished in a short amount of time.
+
+    \textbf{5. The output} is responsible for taking the data output from the computer and converting it into a format that can be understood by the user, such as displaying it on a screen or printing it on paper.
+
+    \section{Instructions}
+    Well, we talked a lot about instructions before. But what exactly are they? Simply put, instructions are the commands that tell the computer what to do. Every instruction is made of two parts: the operation code (opcode) and the operand(s). Opcode is the command intended to be executed, for example `add', `sto', etc. The operands tell the computer what data to use. Taking an example:
+
+    \begin{center}
+        \begin{lstlisting}
+            1011 0000   0110 0001
+            opcode      operand
+            MOV         0x61
+        \end{lstlisting}
+    \end{center}
+
+    Instructions are split into four categories depending on how many operands they have: 0 to 3. We don't need to go into detail about instructions here, but this is the basis of all programming and the only type of language that computers `truly understand'. They are not typically used anymore due to their incomprehensibility (deviating from natural language), and accordingly you wouldn't need to worry too much about mastering instruction-writing. It is important to understand that, however, all programming languages are ultimately translated into instructions before being executed by the computer.
+
+    \section{How Computers Execute Instructions}
+    The execution of instructions follow this order:
+    \begin{enumerate}
+        \item Receive the instruction from the program memory and store it in the instruction register (IR).
+        \item Decode the instruction from IR using the ID and translate it into a set of control signals.
+        \item Execute the instruction using the ALU or Controller. For example, add a value to a register and update the accumulator (ACC). (Note that the ACC is a special register that stores the result of the latest arithmetic operation performed by the ALU, a bit like a calculator display).
+    \end{enumerate}
+
+    Older computers used to execute instructions sequentially, one after another. Modern computers, however, use pipelining to execute instructions simultaneously (i.e. in parallel).
+
+    \section{What are Computer Programs?}
+    Computer programs are simply a collection of instructions: when an instruction is finished executing, the next one is retreived, decoded and executed until all relevant instructions belonging to the program is finished.
+
+    \section{How Computers Store Information}
+    Computers store information in binary, which is just base-2. This is why computers only use two digits: 0 and 1. There are three main advantages to using binary: firstly, it is physically reliable to implement, for one can distinguish between two stable states (i.e. on and off, high/low voltage, conducting/non-conducting, etc.) than multiple states. Secondly, it is simpler than other bases. Thirdly, it aligns with classic logical theory, which also uses two states (true and false).
+
+    We firstly establish that any number $N$ (in classic base-10) can be expressed in base-$b$ form in the way as follows: 
+
+    \begin{equation}
+        N = \sum_{i=-m}^{n-1} a_i b^i,
+    \end{equation}
+    
+    wherein the base-10 representation of $N$ is $a_{n-1}a_{n-2}\ldots a_0.a_{-1}a_{-2}\ldots a_{-m}$, and $a_i \in \{0, 1, \ldots, b-1\}$ for all $i$. Notably, $a_{-m}$ refers to the $m$-th decimal place of $N$.
+
+    Now, how do we convert from base-10 to base-2? Let's consider first take the whole number case of the general base $b$ form. Let our whole number be $I=a_{n-1}b^{n-1}+\cdots+a_0b^0$. Then, dividing by $b$, we get
+
+    \begin{equation*}
+        \frac{I}{b} = a_{n-1}b^{n-2}+\cdots+a_1b^0+\frac{a_0}{b}.
+    \end{equation*}
+
+    Evidently, we established that $a_i \in \{0, 1, \ldots, b-1\}$ for all $i$. As such $a_0 < b$ is not divisible by $b$ and so $a_0$ is the remainder. Iteratively, we can find all of the whole-number coefficients $a_i$. This algorithm is called the \textit{division-remainder method}. Let us do an example: convert $N=13$ to base-2.
+
+    By the division-remainder method, we have
+
+    \begin{align*}
+        13/2 &= 6 \text{ remainder } 1 \\
+        6/2 &= 3 \text{ remainder } 0 \\
+        3/2 &= 1 \text{ remainder } 1 \\
+        1/2 &= 0 \text{ remainder } 1.
+    \end{align*}
+
+    Therefore, $13_{10} = 1101_2$. Note that the remainders are read from bottom to top, because the first remainder is $a_0$, the second is $a_1$ and so on.
+
+    We take a similar approach for the decimal part of $N$. Let our decimal part be $D=a_{-1}b^{-1}+a_{-2}b^{-2}+\cdots+a_{-m}b^{-m}$. Then, multiplying by $b$, one gets
+
+    \begin{equation*}
+        bD = a_{-1}b^0 + a_{-2}b^{-1} + \cdots + a_{-m}b^{-m+1}.
+    \end{equation*}
+
+    It is clear that $a_{-1} \geq 0$ while $b \geq 2$ (base-1 is not a valid base mathematically), so everything on the right-hand side after the term $a_{-1}b^0$ should be less than $1$. Therefore, $a_{-1}$ is the integer part of $bD$. Again, iteratively we find all the coefficients $a_{-i}$ for $i=1,2,\ldots,m$. This algorithm is called the \textit{multiplcation-integer part method}. We will do an example: conver the decimal $0.775$ to base 2.
+
+    \begin{align*}
+        0.775 \cdot 2 &= 1.55 \quad a_{-1} = 1 \\
+        0.55 \cdot 2 &= 1.1 \quad a_{-2} = 1 \\
+        0.1 \cdot 2 &= 0.2 \quad a_{-3} = 0 \\
+        0.2 \cdot 2 &= 0.4 \quad a_{-4} = 0 \\
+        0.4 \cdot 2 &= 0.8 \quad a_{-5} = 0 \\
+        0.8 \cdot 2 &= 1.6 \quad a_{-6} = 1.
+    \end{align*}
+
+    Therefore, $0.775_{10} = 0.110001_2$. Importantly, the parts are read from top to bottom, because the first integer part is $a_{-1}$, the second is $a_{-2}$ and so on.
+
+    There is a limitation to this method. Some decimal numbers cannot be expressed in binary with a finite number of digits, because these numbers cannot be expressed in terms of sums of nwegative powers of 2. For example, $0.1_{10} = 0.00011001100110011\ldots_2$. This is similar to how a number like $\frac{1}{3}$ cannot be expressed in decimal.
+
+    \section{Other Important Bases}
+    Apart from binary by itself, two other number bases are relevant in programming. The first of these is the hexadecimal (base-16) system, which uses digits 0-9 and letters A-F to represent the (decimal) numbers 0 to 15 respectively. The second is the octal (base-8) system, which uses digits 0-7 to represents the (decimal) numbers 0 to 7. Because $2^3=8$ and $2^4=16$, these two systems can also be used to efficiently represent binary numbers, yet in a much more condensed manner. For example, $110101011_2 = 6B_{16} = 653_{8}$. Simply group the binary digits into groups of 4 (for hexadecimal) or 3 (for octal) starting from the right, and convert each group into its hexadecimal or octal equivalent. (A small question for the reader: why does this work? Once you've figured it out, you can do a Google search to see.)
+
+    \section{Negative Number Representations}
+    So far, all of our number binary representations are representations of non-negative numbers. So, how do we represent negative numbers? There are three established methods for doing this in binary.
+
+    \begin{enumerate}
+        \item \textbf{Sign-magnitude representation:} The most significant bit (MSB, the leftmost place of the binary representation) is used as the sign of the number, with 0 representing positive and 1 representing negative. The remaining bits as a regular binary representation of the absolute value of the number. For example, $-5_{10} = 1101_2$ and $5_{10} = 0101_2$. This representation is the most simple to understand and implement, but it has a major drawback: simple operations like addition and subtraction cannot be straightforwardly performed on such numbers because the sign bit has to be treated separately from the magnitude bits. We therefore do not use it in practice.
+        \item \textbf{One's complement representation:} The one's complement of a binary is obtained by flipping all the digits of the binary representation, that being changing all 0s to 1s and 1s to 0s. The MSB is still used as the sign bit. For example, $-5_{10} = 1010_2$ and $5_{10} = 0101_2$. This representation is better than the sign-magnitude representation because it allows for addition and subtraction to be implemented directly on the binary representations. However, it has a major drawback: it has two representations of zero, $0000_2$ and $1111_2$. One's complement therefore is not used extensively in practice.
+        \item \textbf{Two's complement representation:} Two's complement is obtained by taking the one's complement of a binary representation and adding 1 to it. For example, $-5_{10} = 1011_2$ and $5_{10} = 0101_2$. This is the default and most widely used representation because it not only allows for addition and subtraction to be implemented directly on binary representations, but also has only one representation of zero, $0000_2$. it can represent the range $[-2^{n-1}, 2^{n-1}-1]$ for an $n$-digit binary number, which is the largest range of negative numbers that can be represented by any of the three methods.
+    \end{enumerate}
+
+    A small side note: for an $n$-digit binary number, when the highest digit is 1 and another 1 is added to it, the resulting number will still be $n$ digits long, but the highest digit will be 0. This is called \textit{overflow}. For example, $1111_2 + 0001_2 = 0000_2$. This is important to note because it is a crux of how negative numbers are represented. However, there will also cause some unexpected behaviour in programmign if not properly accounted for.
+
+    \section{Representation of Real Numbers}
+    We've talked about how to represent integers in binary, so we will now consider how we could represent all real numbers in binary. The most common method is to use the \textit{floating-point representation}, which is similar to scientific notation. 
+
+    Let us first reflect on how scientific notation works. Let a number $N$'s decimal representation be $\pm a_{n-1}a_{n-2}\ldots a_0.a_{-1}a_{-2}\ldots a_{-m}$. Then, equivalently, $N = \pm a_{n-1}.a_{n-2}\ldots a_{-m} \cdot 10^n$. In other words, we express $N$ as a product of a number between 1 and 10 (called the mantissa) and a power of 10 (called the exponent).
+    
+    Analogously, we can extend this representation to our binary representation. Because all digits $a_i \leq 1$, $N$ can be expressed as $\pm 1.f \cdot 2^e$, where $f$ is the mantissa and $e$, the exponent. We note that the integer part must be 1 and not 0 because otherwise we would have a number less than 1, which is not allowed. For example, $13.625_{10} = 1101.101_2 = 1.101101 \cdot 2^3$. 
+    
+    The exponent will also be needed to be stored in binary. However, the exponent can be negative, for $N<1$ representations, but it wastes storage space to store a negative number compared to a positive number. Therefore, we use a bias to make the exponent non-negative but still represent the same number. In C++ the bias is usually 127, so the exponent is stored as $e-127$. For example, $13.625_{10} = 1.101101 \cdot 2^3$ has an exponent of 3, but it is stored as $3+127=130_{10}=10000010_2$. Furthermore, the default float representation according to IEEE-754 uses 32 digits (which we will call bits from now on) to store a number, with 1 bit for the sign, 8 bits for the exponent, and 23 bits for the mantissa. Therefore, the final representation of $13.625_{10}$ is $0\ 10000010\ 10110100000000000000000$, where the first bit is the sign bit, the next 8 bits are the exponent and the last 23 bits are the mantissa. 
+    
+    \section{Representation of Characters and \\ Non-Numerical Information}
+    We've gone through comprehensively how computers represent numerical information, but this only covers a small portion of the information we interact with. Indeed, how do computers store images? How do they store text? How do they store audio? The answer is that all of these are stored as numbers, and the computer interprets them as such; they are only translated into the familiar human-readable format when they are outputed. For example, images are a collection of pixels, which are each represented with RGB values, which are numbers. Audio is a collection of sound waves, which can be constructed from a series of numbers. The most important non-numerical information is text, which we will explore how it is represented.
+
+    The agreed upon standard for text representation is the American Standard Code for Information Interchange (ASCII). ASCII uses 7 bits to represent 128 unique symbols:
+
+    \begin{enumerate}
+        \item Symbols 0 to 31 are \textit{control characters}, which are not printable and used to control the flow of the text. Symbol 10, for example, is called the `line feed' (new line) character, which is used to paragraph text.
+        \item 32 to 126 are printable characters, including the English alphabet, numbers and punctuation. For example, symbol 65 is the letter `A', symbol 97 is the letter `a', and symbol 48 is the number `0'. A small side note: you can get the symbol of a lower case character from the upper case character's symbol by adding 32 to it. For example, the symbol for `A' is 65, and the symbol for `a' is 97, which is $65+32$.
+        \item The last symbol, 127, is the `delete' character, which is used to delete the previous character.
+    \end{enumerate}
+
+    Despite being 7 bits, ASCII is usually stored in 8 bits, with the last bit being a parity bit, used for verification purposes.
+
+    \section{Types of Programming Languages}
+    At this point in the chapter, you should be well-acquainted with how computers work and how they store information. Now, we will explore the ways we can communicate with computers to tell them what to do. 
+
+    You may recall that we mentioned the most basic type of language that computers understand is instructions in machine code. The first evolution to this is assembly language, which is just machine code with a natural-language wrapper. For example, the instruction `1011 0000 0110 0001' can be expressed in assembly as `MOV 0x61'. High-level languages are languages that are more abstracted from machine code often to improve human readability and writability. C++ is one such language. There are even higher-level languages, such as Python, but as we layer away from machine code, we lose some control over basic computer operations. As such a low-level high-level language tradeoff exists, and C++ is a good balance between the two. 
+    
+    There are two main types of high-level programming languages: compiled and interpreted. Simply put, compiled languages are translated entirely into machine code by a program called the compiler before execution, while interpreted languages are translated into machine code line-by-line during execution (by the `interpreter'). C++ is a compiled language. Compiled languages are usually faster than interpreted languages, and C++ retains this key advantage. 
+
+    Additionally, there are two types of core programming philosophies: procedural programming (POP) and object-oriented programming (OOP). POP is the traditional programming paradigm, where the program is abstracted as a sequence of instructions to be executed in order. OOP, however, abstracts the program as a collection of objects that interact with each other. C++ is an multi-paradigm language, meaning it supports both POP and OOP. This makes it a versatile language compared to older low-level counterparts like C which only supports POP. We will explore these two paradigms in more detail in later chapters.
+
+    \section{Exercises}

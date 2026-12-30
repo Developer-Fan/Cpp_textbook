@@ -15,62 +15,6 @@
 
     \tableofcontents
 
-    \mainmatter\chapter{Computers and Programming}
-    Modern computers have been around since 1946, when the ENIAC was built. Since then, computers have become more and more powerful and ubiquitous, and have become an integral part of our daily lives. Yet, beneath both the room-sized computers of the past and the phones in your hands, there is many commonalities. We will explore the fundamentals of computers and how we use them to perform tasks (i.e. programming) in this section.
-
-    \section{von Neumann Architecture}
-    The modern von Neumann architecture consists of five main components: input, output, memory, control unit and the arithmetic logic unit (ALU).
-
-    \begin{figure}[htbp]
-        \centering
-        \includestandalone{figures/vonneumann}
-        \caption{von Neumann architecture.}
-    \end{figure}
-
-    \textbf{1. The controller} contains the program counter (PC), instruction register (IR) and instruction decoder (ID). PC points to the memory address of the next instruction to be executed; IR holds the instruction currently being executed; ID translates the instructions into a set of control signals that are sent to the computer's hardware to perfrm the operation. Sequential control ties the instructions with its periodic current control signals to ensure instructions are executed in the correct chronology.
-
-    \textbf{2. The input} is responsible for taking in data from the user via the keyboard, mouse, or other devices and converts it into a digital format the computer can use.
-
-    \textbf{3. The memory} is split into two components: the program memory and the data memory. The program memory stores instructions and relevant data. Data memory, however, stores other data. Memory is split into many units identifiable by a code called its `address'. The controller uses the address to access the memory unit and retrieve the data stored in it.
-
-    \textbf{4. The arithmetic logic unit (ALU)} is responsible for performing arithmetic and logical operations. Notably, it only executes iterations of simple operations rather than complete complex operations. However, its speed and efficiency allows many complex operations to be finished in a short amount of time.
-
-    \textbf{5. The output} is responsible for taking the data output from the computer and converting it into a format that can be understood by the user, such as displaying it on a screen or printing it on paper.
-
-    \section{Instructions}
-    Well, we talked a lot about instructions before. But what exactly are they? Simply put, instructions are the commands that tell the computer what to do. Every instruction is made of two parts: the operation code (opcode) and the operand(s). Opcode is the command intended to be executed, for example `add', `sto', etc. The operands tell the computer what data to use. Taking an example:
-
-    \begin{center}
-        \begin{lstlisting}
-            1011 0000   0110 0001
-            opcode      operand
-            MOV         0x61
-        \end{lstlisting}
-    \end{center}
-
-    Instructions are split into four categories depending on how many operands they have: 0 to 3. We don't need to go into detail about instructions here, but this is the basis of all programming and the only type of language that computers `truly understand'. They are not typically used anymore due to their incomprehensibility (deviating from natural language), and accordingly you wouldn't need to worry too much about mastering instruction-writing. It is important to understand that, however, all programming languages are ultimately translated into instructions before being executed by the computer.
-
-    \section{How Computers Execute Instructions}
-    The execution of instructions follow this order:
-    \begin{enumerate}
-        \item Receive the instruction from the program memory and store it in the instruction register (IR).
-        \item Decode the instruction from IR using the ID and translate it into a set of control signals.
-        \item Execute the instruction using the ALU or Controller. For example, add a value to a register and update the accumulator (ACC). (Note that the ACC is a special register that stores the result of the latest arithmetic operation performed by the ALU, a bit like a calculator display).
-    \end{enumerate}
-
-    Older computers used to execute instructions sequentially, one after another. Modern computers, however, use pipelining to execute instructions simultaneously (i.e. in parallel).
-
-    \section{What are Computer Programs?}
-    Computer programs are simply a collection of instructions: when an instruction is finished executing, the next one is retreived, decoded and executed until all relevant instructions belonging to the program is finished.
-
-    \section{How Computers Store Information}
-    Computers store information in binary, which is just base-2. This is why computers only use two digits: 0 and 1. There are three main advantages to using binary: firstly, it is physically reliable to implement, for one can distinguish between two stable states (i.e. on and off, high/low voltage, conducting/non-conducting, etc.) than multiple states. Secondly, it is simpler than other bases. Thirdly, it aligns with classic logical theory, which also uses two states (true and false).
-
-    We firstly establish that any number $N$ (in classic base-10) can be expressed in base-$b$ form in the way as follows: 
-
-    \begin{equation}
-        N = \sum_{i=-m}^{n-1} a_i b^i.
-    \end{equation}
-    
-
+    \mainmatter\include{chapters/chpt1}
+    \include{chapters/chpt2}
 \end{document}
