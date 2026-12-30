@@ -1,0 +1,32 @@
+\documentclass[tikz, border=2pt]{standalone}
+\input{../preamble}
+
+\begin{document}
+  \centering
+  \begin{tikzpicture}[
+    box/.style={draw, rounded corners,
+                minimum width=2.5cm, minimum height=1cm},
+    node distance=1.5cm,
+    >={Stealth}
+    ]
+    \node[box] (memory) {Memory};
+    \node[box, above=of memory] (control) {Controller};
+    \node[box, below=of memory] (alu) {ALU};
+    \node[box, left=of memory] (input) {Input};
+    \node[box, right=of memory] (output) {Output};
+
+    \draw[->] (input) -- (memory);
+    \draw[->] (memory) -- (output);
+    \draw[->] (memory) -- (control);
+    \draw[->] (control) -- (alu);
+    \draw[-{Implies},
+  double,
+  double distance=2pt,
+  line width=0.7pt,
+  rounded corners=4pt]
+    ([xshift=0.6cm]control.south)
+    -- ++(0,-0.45cm)
+    -| ([xshift=0.8cm]alu.east)
+    -- (alu.east);
+  \end{tikzpicture}
+\end{document}

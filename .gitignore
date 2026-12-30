@@ -1,0 +1,15 @@
+# Compiled binaries
+main
+mine/sw
+*.o
+*.out
+*.exe
+
+# LaTeX and build artifacts
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.synctex.gz
+*.synctex(busy)
+*.toc
