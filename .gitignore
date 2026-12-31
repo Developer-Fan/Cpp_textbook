@@ -1,6 +1,7 @@
 # Compiled binaries
 main
 mine/sw
+exercises/chpt3/coutprintf
 *.o
 *.out
 *.exe
