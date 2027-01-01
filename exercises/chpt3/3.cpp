@@ -17,6 +17,11 @@ int main(void) {
     c = ( input / 10 ) % 10;
     d = input % 10;
 
+    /*
+     * A simpler loop would just be to loop input /= 10 and then modulo 10
+     * See if you can implement it...
+    */
+
     std::cout<<"The reversed digit number is "<<d<<c<<b<<a<<"."<<std::endl;
 
     return 0;
