@@ -1,3 +1,35 @@
-\chapter{Operations and Expressions}
+\chapter{Data and Processing}
 
-This is the new chapter, make sure to check back soon!
+Data is central in programming, and especially to OOP. We very briefly discussed the various types of data in Chapter 1 and how they are handled in C++. We'll now look at this in more detail.
+
+\section{Types of data}
+C++ data types can be divided into four categories, which I have illustrated below.
+
+[todo: Insert figure of data types.]
+
+Of these data types, the fundamental type are the most common and important. They are the types that are used to store the most basic data, such as numbers and characters.
+
+\subsubsection{Integer types}
+In C++ there are several integer types that are differentiated based on whether they can store negative numbers or not (\verb|signed| vs. \verb|unsigned|) and how large a number they can store (e.g., \verb|short|, \verb|int|, \verb|long|, and \verb|long long|). The following table summarizes the integer types and their sizes.
+
+How explicitly they are defined can vary based on the compiler and the architecture of the machine, but the above shows the most common values. When an integer becomes too large to be stored in its type, it will `overflow' and wrap around, shedding its overflowed leftmost bits. This will cause a range of unexpected behaviours, so you need to remember the range that each type can store and be careful not to exceed it. For example, if you try to store the number 128 in a signed \verb|char|, it will overflow and wrap around to -128.
+
+Recall that an integer is stored in binary, and if it is signed, then the MSB (leftmost bit) is used to indicate whether the number is positive or negative. A question: recite how two's complement is used to represent negative numbers in binary. If you forgot, refer back to Section \ref{sec:binary}.
+
+Usually, because the computer processes integers much faster than floating point (decimal) numbers, we prefer to use integers whenever possible. Moreover, values that are always positive or whose sign does is not significant should be stored as unsigned integers. For example, ID's, counts, memory addresses, and so on are usually stored unsigned. 
+
+\subsubsection{Floating Point types}
+There are three main floating point types in C++: \verb|float|, \verb|double|, and \verb|long double|. Below is a table summarizing their sizes and precision.
+
+Recall that floating point numbers may not be 100\% precise due to the way they are stored, so precision is an important consideration when using them. For an overwhelming majority of applications, \verb|double| or \verb|long double| is preferred as they are far more precise and the additional computational cost is negligible. However, if you are working with a large amount of data and memory is a concern, then \verb|float| may be preferred.
+
+\subsubsection{Character types}
+There are two character types in C++: \verb|signed char| and \verb|unsigned char|. The default character type is \verb|char| which corresponds to either of these depending on the compiler. \verb|char| is also defined to be 8 and only 8 bits long in nearly all compilers.
+
+While it is designed to store characters, it is actually an integer type that can store numbers from -128 to 127 (or 0 to 255 if unsigned). Recall that characters are stored as numbers in the computer, and the mapping between characters and numbers is defined by the ASCII table. Furthermore, its small size makes it very useful for storing small numbers, and many people use char for this purpose. It is also the smallest data type in C++, and basic units of memory, called bytes, are therefore defined to be equal it. For example, sometimes we call a 32-bit integer a `4-byte integer' because its size is 4 times that of a char. 
+
+\subsubsection{Bool type}
+C++ has a boolean (i.e. logic value) type called \verb|bool|. It only stores two values: \verb|true| and \verb|false|. Again, it is actually an integer type with \verb|true| mapped to 1 and \verb|false| mapped to 0. Its size is 1 byte.
+
+\section{Constants and Literals}
+A constant is a value that cannot be changed during the execution of a program. A literal is a constant that is directly written in code.
